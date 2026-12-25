@@ -805,7 +805,7 @@
     });
 
     /* -------------------- 5. RSVP & WISHES (GOOGLE SHEETS) -------------------- */
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzWKUS4IFxyCND5EOtFM-RNvLGwl9V-vwYv5EMgQOldZv7YzMmk82pNBHdQguVIUSNX/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwIR1RtTRxvW0fFexUyZ5Vy7JAX6sV7usIoNAHK-fQ6wF2bTOoPGZgDaHcv3fnBlX0o/exec';
     const STORAGE_KEY = 'wedding_rsvp_wishes_cache_v1';
     const rsvpForm = document.getElementById('rsvp-form');
     const submitBtn = document.getElementById('rsvp-submit-btn');
@@ -923,115 +923,4 @@
         saveCachedWishes(updated);
         renderWishes(updated);
 
-        successBox.classList.remove('hidden');
-        rsvpForm.reset();
-        showToast('Đã gửi xác nhận và lời chúc thành công!');
-
-        setTimeout(() => {
-          loadWishesFromSheet();
-        }, 1200);
-      } catch (err) {
-        showToast('Không gửi được lúc này, bạn vui lòng thử lại sau nhé.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Gửi Xác Nhận & Lời Chúc';
-      }
-    });
-
-    loadWishesFromSheet();
-
-    /* -------------------- 6. COPY BANK ACCOUNT -------------------- */
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-20');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-20');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    function copyAccount(number, owner) {
-      const temp = document.createElement('textarea');
-      temp.value = number;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showToast(`Đã sao chép STK của ${owner}: ${number}`);
-    }
-
-    /* -------------------- 7. SCROLL REVEAL -------------------- */
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    /* -------------------- 8. FALLING PETALS CANVAS -------------------- */
-    const canvas = document.getElementById('petals-canvas');
-    const ctx = canvas.getContext('2d');
-    let petals = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    const colors = ['rgba(235, 218, 214, 0.75)', 'rgba(223, 196, 139, 0.55)', 'rgba(255, 248, 245, 0.85)'];
-
-    function createPetal() {
-      return {
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 100,
-        size: 5 + Math.random() * 6,
-        speedY: 0.6 + Math.random() * 0.9,
-        speedX: -0.4 + Math.random() * 0.8,
-        angle: Math.random() * Math.PI * 2,
-        spin: -0.02 + Math.random() * 0.04,
-        color: colors[Math.floor(Math.random() * colors.length)],
-      };
-    }
-
-    for (let i = 0; i < 24; i++) {
-      const p = createPetal();
-      p.y = Math.random() * canvas.height;
-      petals.push(p);
-    }
-
-    function animatePetals() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      petals.forEach((p, idx) => {
-        p.y += p.speedY;
-        p.x += p.speedX + Math.sin(p.angle) * 0.25;
-        p.angle += p.spin;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        if (p.y > canvas.height + 20) {
-          petals[idx] = createPetal();
-        }
-      });
-      requestAnimationFrame(animatePetals);
-    }
-
-    window.addEventListener('load', animatePetals);
-  </script>
-</body>
-</html>
+        successBox.classList.remove
